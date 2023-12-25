@@ -13,7 +13,7 @@ function receiveStudentsActionCreator(students) {
   };
 }
 
-function asyncReceiveStudent() {
+function asyncReceiveStudents() {
   return async (dispatch) => {
     try {
       const students = await getAllStudent();
@@ -26,5 +26,5 @@ function asyncReceiveStudent() {
 
 export {
   ActionType,
-  asyncReceiveStudent,
+  asyncReceiveStudents,
 };

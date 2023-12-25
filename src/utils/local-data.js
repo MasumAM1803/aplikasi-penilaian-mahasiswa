@@ -32,10 +32,6 @@ const students = [
         name: 'Mahasiswa 8',
       },
       {
-        id: 'mhs-8',
-        name: 'Mahasiswa 8',
-      },
-      {
         id: 'mhs-9',
         name: 'Mahasiswa 9',
       },
