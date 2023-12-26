@@ -7,22 +7,15 @@ import { asyncReceiveStudents } from './states/students/action';
 import List from './components/List'
 
 function App() {
-  const {
-    students = []
-  } = useSelector((states) => states)
+  const [aspekPenilaian, setAspekPenilaian] = useState({})
 
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    dispatch(asyncReceiveStudents())
-  }, [dispatch])
-
-  const onSave = (students) => {
-    dispatch()
+  const onSave = (aspekPenilaian) => {
+    setAspekPenilaian(setAspekPenilaian(aspekPenilaian))
+    console.log(aspekPenilaian)
   } 
   return (
     <div className="App">
-      <List students={students} onSave={onSave} />
+      <List onSave={onSave} />
     </div>
   )
 }

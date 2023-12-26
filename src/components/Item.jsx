@@ -1,5 +1,6 @@
 
 import React from 'react';
+import Select from './Select';
 
 function Item({
   id,
@@ -15,16 +16,16 @@ function Item({
             <p>{name}</p>
         </td>
         <td>
-            <select name="" id=""></select>
+          <Select id={id+"a"} />
         </td>
         <td>
-            <select name="" id=""></select>
+          <Select id={id+"b"} />
         </td>
         <td>
-            <select name="" id=""></select>
+          <Select id={id+"c"} />
         </td>
         <td>
-            <select name="" id=""></select>
+          <Select id={id+"c"} />
         </td>
     </tr>
   );
