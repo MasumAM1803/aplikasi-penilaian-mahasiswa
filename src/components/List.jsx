@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Item from './Item';
 import Select from './Select';
 import useInput from '../hooks/useInput';
@@ -6,22 +6,37 @@ import useInput from '../hooks/useInput';
 function List({
     onSave,
 }) {
-  const [aspek1, setAspek1] = useInput(1);
-  const [aspek2, setAspek2] = useInput(1);
-  const [aspek3, setAspek3] = useInput(1);
-  const [aspek4, setAspek4] = useInput(1);
-  //const [selectValue, setSelectValue] = useInput();
-  const [grade, setGrade] = useState({});
+  const [aspekPenilaian, setAspekPenilaian] = useState({});
+  const [aspek1, setAspek1] = useState({"aspek_penilaian_1": 1})
+  const [aspek2, setAspek2] = useState({"aspek_penilaian_2": 1})
+  const [aspek3, setAspek3] = useState({"aspek_penilaian_3": 1})
+  const [aspek4, setAspek4] = useState({"aspek_penilaian_4": 1})
 
-  //console.log(selectValue);
-
-  const gradeChange = ({ gradeValue }) => {
-    console.log(gradeValue)
+  const gradeChange = ({ aspekId, value }) => {
+    if (aspekId == 'aspek_penilaian_1') {
+        setAspek1({"aspek_penilaian_1": value})
+    } else if (aspekId == 'aspek_penilaian_1') {
+        setAspek2({"aspek_penilaian_2": value})
+    } else if (aspekId == 'aspek_penilaian_1') {
+        setAspek3({"aspek_penilaian_3": value})
+    } else {
+        setAspek4({"aspek_penilaian_4": value})
+    }
   };
 
-  const save = (e, aspek1, aspek2, aspek3, aspek4) => {
+//   useEffect(() => {
+
+//   }, gradeChange)
+
+  const save = ({aspek1, aspek2, aspek3, aspek4}) => {
     // e.stopPropagation();
+    // setAspekPenilaian(aspek1)
     console.log(aspek1)
+    console.log(aspek2)
+    console.log(aspek3)
+    console.log(aspek4)
+    // console.log(aspekPenilaian)
+
     // onSave(selectValue);
   }
   return (
@@ -44,16 +59,16 @@ function List({
                         <input style={{ border: "none", backgroundColor: "transparent"}} type="text" disabled value="mahasiswa_1" />
                     </td>
                     <td>
-                        <Select id={"aspek_penilaian_1"} selectValue={aspek1} setSelectValue={setAspek1} gradeChange={gradeChange} />
+                        <Select id={"aspek_penilaian_1"} gradeChange={gradeChange} />
                     </td>
                     <td>
-                        <Select id={"aspek_penilaian_2"} selectValue={aspek2} setSelectValue={setAspek2} gradeChange={gradeChange} />
+                        <Select id={"aspek_penilaian_2"} gradeChange={gradeChange} />
                     </td>
                     <td>
-                        <Select id={"aspek_penilaian_3"} selectValue={aspek3} setSelectValue={setAspek3} gradeChange={gradeChange} />
+                        <Select id={"aspek_penilaian_3"} gradeChange={gradeChange} />
                     </td>
                     <td>
-                        <Select id={"aspek_penilaian_4"} selectValue={aspek4} setSelectValue={setAspek4} gradeChange={gradeChange} />
+                        <Select id={"aspek_penilaian_4"} gradeChange={gradeChange} />
                     </td>
                 </tr>
             </tbody>
