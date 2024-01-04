@@ -4,41 +4,19 @@ import Select from './Select';
 import useInput from '../hooks/useInput';
 
 function List({
-    onSave,
+    assessmentAspects, onSave,
 }) {
-  const [aspekPenilaian, setAspekPenilaian] = useState({});
-  const [aspek1, setAspek1] = useState({"aspek_penilaian_1": 1})
-  const [aspek2, setAspek2] = useState({"aspek_penilaian_2": 1})
-  const [aspek3, setAspek3] = useState({"aspek_penilaian_3": 1})
-  const [aspek4, setAspek4] = useState({"aspek_penilaian_4": 1})
 
-  const gradeChange = ({ aspekId, value }) => {
-    if (aspekId == 'aspek_penilaian_1') {
-        setAspek1({"aspek_penilaian_1": value})
-    } else if (aspekId == 'aspek_penilaian_1') {
-        setAspek2({"aspek_penilaian_2": value})
-    } else if (aspekId == 'aspek_penilaian_1') {
-        setAspek3({"aspek_penilaian_3": value})
-    } else {
-        setAspek4({"aspek_penilaian_4": value})
-    }
-  };
-
-//   useEffect(() => {
-
-//   }, gradeChange)
-
-  const save = ({aspek1, aspek2, aspek3, aspek4}) => {
-    // e.stopPropagation();
-    // setAspekPenilaian(aspek1)
-    console.log(aspek1)
-    console.log(aspek2)
-    console.log(aspek3)
-    console.log(aspek4)
-    // console.log(aspekPenilaian)
-
-    // onSave(selectValue);
+  const save = ({assessmentAspects}) => {
+    console.log(assessmentAspects)
+    // onSave(aspekPenilaian);
   }
+
+  let rows = []
+  let i = 0
+  let length = 10
+  while (++i <= length) rows.push(i)
+  
   return (
     <>
       <h1>Aplikasi Penilaian Mahasiswa</h1>
@@ -54,27 +32,30 @@ function List({
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>
-                        <input style={{ border: "none", backgroundColor: "transparent"}} type="text" disabled value="mahasiswa_1" />
-                    </td>
-                    <td>
-                        <Select id={"aspek_penilaian_1"} gradeChange={gradeChange} />
-                    </td>
-                    <td>
-                        <Select id={"aspek_penilaian_2"} gradeChange={gradeChange} />
-                    </td>
-                    <td>
-                        <Select id={"aspek_penilaian_3"} gradeChange={gradeChange} />
-                    </td>
-                    <td>
-                        <Select id={"aspek_penilaian_4"} gradeChange={gradeChange} />
-                    </td>
-                </tr>
+                {
+                    rows.map(function(i) {
+                        return(
+                            <tr key={i}>
+                                <td>
+                                    <input style={{ border: "none", backgroundColor: "transparent" }} type="text" disabled value={"mahasiswa_"+i} />
+                                </td>
+                                <td>
+                                    <Select id={"aspek_penilaian_1"} idStudent={"mahasiswa_"+i} />
+                                </td><td>
+                                    <Select id={"aspek_penilaian_2"} idStudent={"mahasiswa_"+i} />
+                                </td><td>
+                                    <Select id={"aspek_penilaian_3"} idStudent={"mahasiswa_"+i} />
+                                </td><td>
+                                    <Select id={"aspek_penilaian_4"} idStudent={"mahasiswa_"+i} />
+                                </td>
+                            </tr>
+                        )
+                    })
+                }
             </tbody>
         </table>
         <div style={{ display: "flex", justifyContent: "end", marginTop: "40px" }}>
-            <button type="button" onClick={() => save({aspek1, aspek2, aspek3, aspek4})}>Simpan</button>
+            <button type="button" onClick={() => save({assessmentAspects})}>Simpan</button>
         </div>
       </form>
       </>

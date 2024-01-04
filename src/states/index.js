@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import studentsReducer from './students/reducer';
+import assessmentsReducer from './assessments/reducer';
 
 const store = configureStore({
     reducer: {
-        students: studentsReducer
+        assessmentAspects: assessmentsReducer
     }
 });
 
