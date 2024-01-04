@@ -49,58 +49,36 @@ const assessmentAspects = {
   },
 }
 
-// const assessmentAspect = {
-//   assessment_aspect_1: {},
-//   assessment_aspect_2: {},
-//   assessment_aspect_3: {},
-//   assessment_aspect_4: {},
-// }
-
 function getAssessmentAspect() {
   return assessmentAspects;
 }
 
 function toggleAssessmentAspect({ value, aspectId, idStudent }) {
-  if (aspectId == 'aspek_penilaian_1') {
-    // assessmentAspects.aspek_penilaian_1 = value
-    if (idStudent == "mahasiswa_1") {
-      assessmentAspects.aspek_penilaian_1.mahasiswa_1 = value
+  if (aspectId) {
+    switch (idStudent) {
+      case idStudent:
+        assessmentAspects[aspectId][idStudent] = value
+        break;
+      default:
+        break;
     }
-  } else if (aspectId == 'aspek_penilaian_2') {
-    assessmentAspects.aspek_penilaian_2 = value
-  } else if (aspectId == 'aspek_penilaian_3') {
-    assessmentAspects.aspek_penilaian_3 = value
-  } else {
-    assessmentAspects.aspek_penilaian_4 = value
   }
-  console.log(assessmentAspects)
-  // return assessmentAspects;
-}
-
-function saveAssessmentAspect({ value, aspectId, idStudent }) {
-  if (aspectId == 'aspek_penilaian_1') {
-    assessmentAspects.aspek_penilaian_1 = value
-  } else if (aspectId == 'aspek_penilaian_2') {
-    assessmentAspects.aspek_penilaian_2 = value
-  } else if (aspectId == 'aspek_penilaian_3') {
-    assessmentAspects.aspek_penilaian_3 = value
-  } else {
-    assessmentAspects.aspek_penilaian_4 = value
-  }
-  console.log(assessmentAspects)
   return assessmentAspects;
 }
 
-function checkIdMahasiswa(assessmentAspects, idMhs){
-  switch (idMhs) {
-    case "mahasiswa_1":
-      assessmentAspects.aspectId.idMhs
-      break;
-  
-    default:
-      break;
-  }
-  return
+function saveAssessmentAspect() {
+  const date = new Date();
+  const currentDate = date.getDay() + "-" + (date.getMonth()+1) + "-" +  date.getFullYear()
+
+  const data = JSON.stringify(assessmentAspects);
+  const blob = new Blob([data], {type: "text/plain"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.download = `penilaian mahasiswa-${currentDate}.json`;
+  link.href = url;
+  link.click();
+
+  return assessmentAspects;
 }
 
 export {

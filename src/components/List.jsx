@@ -1,16 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import Item from './Item';
 import Select from './Select';
-import useInput from '../hooks/useInput';
 
-function List({
-    assessmentAspects, onSave,
-}) {
-
-  const save = ({assessmentAspects}) => {
-    console.log(assessmentAspects)
-    // onSave(aspekPenilaian);
-  }
+function List({ onSave }) {
+  const save = () => onSave();
 
   let rows = []
   let i = 0
@@ -55,7 +47,7 @@ function List({
             </tbody>
         </table>
         <div style={{ display: "flex", justifyContent: "end", marginTop: "40px" }}>
-            <button type="button" onClick={() => save({assessmentAspects})}>Simpan</button>
+            <button type="button" onClick={() => save()}>Simpan</button>
         </div>
       </form>
       </>

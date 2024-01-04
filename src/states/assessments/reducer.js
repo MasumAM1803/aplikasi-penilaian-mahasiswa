@@ -1,6 +1,6 @@
 import { ActionType } from "./action";
 
-function assessmentAspectReducer(assessmentAspects = [], action = {}) {
+function assessmentAspectReducer(assessmentAspects = {}, action = {}) {
     switch (action.type) {
         case ActionType.RECEIVE_ASSESSMENT_ASPECT:
             return action.payload.assessmentAspects;

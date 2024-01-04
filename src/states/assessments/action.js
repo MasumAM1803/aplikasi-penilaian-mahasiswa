@@ -24,20 +24,24 @@ function toggleAssesmentAspectActionCreator(assessmentAspects) {
   };
 }
 
-function saveAssesmentAspectActionCreator(value) {
+function saveAssesmentAspectActionCreator(assessmentAspects) {
   return {
     type: ActionType.SAVE_ASSESSMENT_ASPECT,
     payload: {
-      value,
+      assessmentAspects,
     },
   };
 }
+// function saveAssesmentAspectActionCreator() {
+//   return {
+//     type: ActionType.SAVE_ASSESSMENT_ASPECT,
+//   };
+// }
 
 function asyncReceiveAssesmentAspect() {
   return async (dispatch) => {
     try {
       const assessmentAspects = await getAssessmentAspect();
-      // console.log(assessmentAspects)
       dispatch(receiveAssesmentAspectActionCreator(assessmentAspects));
     } catch (error) {
       alert(error.message);
@@ -49,19 +53,21 @@ function asyncToggleAssessmentAspect({value, aspectId, idStudent}) {
   return async (dispatch) => {
     try {
       const assessmentAspects = await toggleAssessmentAspect({value, aspectId, idStudent});
-      console.log(assessmentAspects)
-      // dispatch(toggleAssesmentAspectActionCreator(assessmentAspect));
+      dispatch(toggleAssesmentAspectActionCreator(assessmentAspects));
     } catch (error) {
       alert(error.message);
     }
   };
 }
 
-function asyncSaveAssessmentAspect({value, aspectId, idStudent}) {
+function asyncSaveAssessmentAspect() {
   return async (dispatch) => {
     try {
-      const assessmentAspect = await saveAssessmentAspect({value, aspectId, idStudent});
-      dispatch(saveAssesmentAspectActionCreator(assessmentAspect));
+      const assessmentAspects = await saveAssessmentAspect();
+      dispatch(saveAssesmentAspectActionCreator(assessmentAspects));
+      
+      // saveAssessmentAspect();
+      // dispatch(saveAssesmentAspectActionCreator());
     } catch (error) {
       alert(error.message);
     }

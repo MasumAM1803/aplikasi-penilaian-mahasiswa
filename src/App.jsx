@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import './App.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { asyncReceiveAssesmentAspect, asyncSaveAssessmentAspect } from './states/assessments/action';
@@ -13,11 +13,11 @@ function App() {
     dispatch(asyncReceiveAssesmentAspect());
   }, [dispatch])
 
-  const onSave = ({ value, aspectId, idStudent }) => {
-    dispatch(asyncSaveAssessmentAspect({ value, aspectId, idStudent }));
+  
+  const onSave = () => {
+    dispatch(asyncSaveAssessmentAspect());
   };
 
-  // console.log(assessmentAspects)
   return (
     <div className="App">
       <List 
