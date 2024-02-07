@@ -49,18 +49,11 @@ const assessmentAspects = {
   },
 }
 
-function getAssessmentAspect() {
-  return assessmentAspects;
-}
 
 function toggleAssessmentAspect({ value, aspectId, idStudent }) {
   if (aspectId) {
-    switch (idStudent) {
-      case idStudent:
-        assessmentAspects[aspectId][idStudent] = value
-        break;
-      default:
-        break;
+    if (idStudent) {
+      assessmentAspects[aspectId][idStudent] = value
     }
   }
   return assessmentAspects;
@@ -82,7 +75,6 @@ function saveAssessmentAspect() {
 }
 
 export {
-  getAssessmentAspect,
   toggleAssessmentAspect,
   saveAssessmentAspect,
 };

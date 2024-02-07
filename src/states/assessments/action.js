@@ -1,7 +1,6 @@
-import { getAssessmentAspect, toggleAssessmentAspect, saveAssessmentAspect } from '../../utils/local-data';
+import { toggleAssessmentAspect, saveAssessmentAspect } from '../../utils/local-data';
 
 const ActionType = {
-  RECEIVE_ASSESSMENT_ASPECT: 'RECEIVE_ASSESSMENT_ASPECT',
   TOOGLE_ASSESSMENT_ASPECT: 'TOOGLE_ASSESSMENT_ASPECT',
   SAVE_ASSESSMENT_ASPECT: 'SAVE_ASSESSMENT_ASPECT',
 };
@@ -32,22 +31,6 @@ function saveAssesmentAspectActionCreator(assessmentAspects) {
     },
   };
 }
-// function saveAssesmentAspectActionCreator() {
-//   return {
-//     type: ActionType.SAVE_ASSESSMENT_ASPECT,
-//   };
-// }
-
-function asyncReceiveAssesmentAspect() {
-  return async (dispatch) => {
-    try {
-      const assessmentAspects = await getAssessmentAspect();
-      dispatch(receiveAssesmentAspectActionCreator(assessmentAspects));
-    } catch (error) {
-      alert(error.message);
-    }
-  };
-}
 
 function asyncToggleAssessmentAspect({value, aspectId, idStudent}) {
   return async (dispatch) => {
@@ -65,9 +48,6 @@ function asyncSaveAssessmentAspect() {
     try {
       const assessmentAspects = await saveAssessmentAspect();
       dispatch(saveAssesmentAspectActionCreator(assessmentAspects));
-      
-      // saveAssessmentAspect();
-      // dispatch(saveAssesmentAspectActionCreator());
     } catch (error) {
       alert(error.message);
     }
@@ -76,7 +56,6 @@ function asyncSaveAssessmentAspect() {
 
 export {
   ActionType,
-  asyncReceiveAssesmentAspect,
   asyncToggleAssessmentAspect,
   asyncSaveAssessmentAspect,
 };

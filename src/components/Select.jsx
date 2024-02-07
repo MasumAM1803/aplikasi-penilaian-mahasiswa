@@ -1,18 +1,14 @@
 import useInput from '../hooks/useInput'
-import { asyncToggleAssessmentAspect } from '../states/assessments/action';
-import { useDispatch } from 'react-redux';
 
-function Select({ id, idStudent }) {
+function Select({ id, idStudent, toggle }) {
     const [grade, handleGradeChange] = useInput(1)
-
-    const dispatch = useDispatch();
 
     const gradeChanges = (e) => {
         const value = parseInt(e.target.value);
         const aspectId = id;
 
         handleGradeChange(value);
-        dispatch(asyncToggleAssessmentAspect({value, aspectId, idStudent}))
+        toggle({value, aspectId, idStudent});
     }
 
     let rows = []
